@@ -1,7 +1,4 @@
-﻿<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Как сказать «нет» без чувства вины за 7 дней</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
