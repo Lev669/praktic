@@ -1,0 +1,1419 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как сказать «нет» без чувства вины за 7 дней</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #FAF9F7;
+            --text-primary: #2C3E2D;
+            --text-secondary: #5A6B5C;
+            --accent: #C9A961;
+            --accent-light: #E8D5A3;
+            --sage: #9CAF88;
+            --border: #E8E4DC;
+            --white: #FFFFFF;
+            --shadow: rgba(44, 62, 45, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 17px;
+            overflow-x: hidden;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--sage) 100%);
+            z-index: 1000;
+            transition: width 0.1s;
+        }
+
+        /* Navigation dots */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-dot.active {
+            background: var(--accent);
+            transform: scale(1.3);
+        }
+
+        .nav-dot:hover::before {
+            content: attr(data-label);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--text-primary);
+            color: var(--white);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            animation: fadeIn 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Container */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: linear-gradient(180deg, var(--bg-color) 0%, var(--white) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--accent-light);
+            color: var(--text-primary);
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 32px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            font-weight: 300;
+            max-width: 500px;
+        }
+
+        .hero-visual {
+            width: 200px;
+            height: 200px;
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .circle-outer {
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: absolute;
+            animation: rotate 20s linear infinite;
+        }
+
+        .circle-inner {
+            width: 70%;
+            height: 70%;
+            background: linear-gradient(135deg, var(--accent-light) 0%, var(--sage) 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 15%;
+            left: 15%;
+            opacity: 0.3;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Content Sections */
+        section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Intro Section */
+        .intro {
+            background: var(--white);
+            position: relative;
+        }
+
+        .intro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+        }
+
+        .quote-block {
+            background: var(--bg-color);
+            border-left: 3px solid var(--sage);
+            padding: 32px 40px;
+            margin: 40px 0;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 19px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .quote-block:hover {
+            transform: translateX(8px);
+        }
+
+        .quote-block::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 60px;
+            color: var(--accent);
+            opacity: 0.3;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin: 32px 0;
+        }
+
+        .benefits-list li {
+            padding: 16px 0 16px 48px;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .benefits-list li:hover {
+            padding-left: 56px;
+            background: var(--bg-color);
+            margin: 0 -24px;
+            padding-right: 24px;
+            border-radius: 8px;
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 20px;
+            width: 32px;
+            height: 32px;
+            background: var(--accent-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Story Section */
+        .story {
+            background: linear-gradient(180deg, var(--white) 0%, var(--bg-color) 100%);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 4vw, 42px);
+            margin-bottom: 40px;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .story-grid {
+            display: grid;
+            gap: 32px;
+            margin: 40px 0;
+        }
+
+        .story-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .story-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+        }
+
+        .story-card.problem::before { background: #E57373; }
+        .story-card.attempts::before { background: #FFB74D; }
+        .story-card.insight::before { background: var(--accent); }
+        .story-card.result::before { background: var(--sage); }
+
+        .story-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .story-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .insight-box {
+            background: linear-gradient(135deg, var(--accent-light) 0%, var(--sage) 100%);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insight-box::before {
+            content: '💡';
+            font-size: 48px;
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+        .insight-box p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-style: italic;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Steps Section */
+        .steps {
+            background: var(--bg-color);
+        }
+
+        .step {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 48px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px var(--shadow);
+            position: relative;
+            counter-increment: step;
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            box-shadow: 0 8px 30px rgba(44, 62, 45, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 40px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--sage) 100%);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(201, 169, 97, 0.4);
+        }
+
+        .step h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            margin-bottom: 20px;
+            margin-top: 16px;
+            color: var(--text-primary);
+        }
+
+        .step-content {
+            margin: 24px 0;
+            color: var(--text-secondary);
+        }
+
+        .step-content p {
+            margin-bottom: 16px;
+        }
+
+        .action-box {
+            background: var(--bg-color);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+            position: relative;
+            padding-left: 64px;
+        }
+
+        .action-box::before {
+            content: '👉';
+            position: absolute;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+        }
+
+        .action-box strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .example-box {
+            background: var(--white);
+            border-left: 4px solid var(--sage);
+            padding: 20px 24px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .example-box::before {
+            content: 'Пример:';
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--sage);
+            margin-bottom: 8px;
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Interactive Quiz */
+        .quiz-section {
+            background: linear-gradient(135deg, var(--sage) 0%, var(--accent-light) 100%);
+            padding: 60px 40px;
+            border-radius: 24px;
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .quiz-section h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .quiz-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        .quiz-btn {
+            padding: 16px 32px;
+            background: var(--white);
+            border: 2px solid transparent;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .quiz-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-color: var(--text-primary);
+        }
+
+        .quiz-result {
+            display: none;
+            margin-top: 32px;
+            padding: 24px;
+            background: var(--white);
+            border-radius: 12px;
+            animation: fadeIn 0.5s;
+        }
+
+        /* Case Study */
+        .case-study {
+            background: var(--white);
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin: 40px 0;
+        }
+
+        .case-card {
+            padding: 32px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .case-card.before {
+            background: #FFEBEE;
+            border: 2px solid #EF9A9A;
+        }
+
+        .case-card.after {
+            background: #E8F5E9;
+            border: 2px solid #A5D6A7;
+        }
+
+        .case-number {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .case-card.before .case-number { color: #C62828; }
+        .case-card.after .case-number { color: #2E7D32; }
+
+        .testimonial {
+            background: var(--bg-color);
+            padding: 40px;
+            border-radius: 16px;
+            margin-top: 40px;
+            position: relative;
+            text-align: center;
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 120px;
+            color: var(--accent);
+            opacity: 0.2;
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            font-size: 20px;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            margin-top: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(180deg, var(--bg-color) 0%, var(--white) 100%);
+            text-align: center;
+            padding: 100px 40px;
+        }
+
+        .cta-box {
+            max-width: 640px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 60px 48px;
+            border-radius: 24px;
+            box-shadow: 0 8px 40px var(--shadow);
+            border: 2px solid var(--border);
+        }
+
+        .cta-box h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .cta-list {
+            text-align: left;
+            margin: 32px 0;
+            list-style: none;
+        }
+
+        .cta-list li {
+            padding: 12px 0 12px 40px;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cta-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--sage);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--sage) 100%);
+            color: var(--white);
+            padding: 20px 48px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            margin: 24px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(201, 169, 97, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(201, 169, 97, 0.5);
+        }
+
+        .urgency {
+            color: #E57373;
+            font-size: 14px;
+            margin-top: 16px;
+            font-weight: 500;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+            text-align: center;
+        }
+
+        .author-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-light) 0%, var(--sage) 100%);
+            margin: 0 auto 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            border: 4px solid var(--accent);
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .about h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .about-subtitle {
+            color: var(--sage);
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .about-credentials {
+            list-style: none;
+            margin: 32px 0;
+            display: inline-block;
+            text-align: left;
+        }
+
+        .about-credentials li {
+            padding: 8px 0 8px 36px;
+            position: relative;
+        }
+
+        .about-credentials li::before {
+            content: '🎓';
+            position: absolute;
+            left: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            border: 2px solid var(--border);
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: var(--white);
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        /* Breathing Exercise */
+        .breathing-exercise {
+            background: linear-gradient(135deg, #E3F2FD 0%, var(--bg-color) 100%);
+            padding: 48px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .breathing-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sage) 0%, var(--accent) 100%);
+            margin: 32px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(156, 175, 136, 0.4);
+        }
+
+        .breathing-circle.active {
+            animation: breathe 8s infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-primary);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 24px;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-dots {
+                display: none;
+            }
+
+            .case-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                padding: 36px 24px;
+            }
+
+            .action-box {
+                padding-left: 56px;
+            }
+
+            .quote-block {
+                padding: 24px 28px;
+                font-size: 17px;
+            }
+
+            .cta-box {
+                padding: 40px 28px;
+            }
+        }
+
+        /* Micro-interactions */
+        .highlight {
+            background: linear-gradient(120deg, var(--accent-light) 0%, var(--accent-light) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 88%;
+            padding: 0 4px;
+            transition: all 0.3s ease;
+        }
+
+        .highlight:hover {
+            background-size: 100% 100%;
+        }
+
+        /* Confetti for completion */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" data-label="Начало" onclick="scrollToSection(0)"></div>
+        <div class="nav-dot" data-label="Проблема" onclick="scrollToSection(1)"></div>
+        <div class="nav-dot" data-label="История" onclick="scrollToSection(2)"></div>
+        <div class="nav-dot" data-label="Шаги" onclick="scrollToSection(3)"></div>
+        <div class="nav-dot" data-label="Практика" onclick="scrollToSection(4)"></div>
+        <div class="nav-dot" data-label="Результат" onclick="scrollToSection(5)"></div>
+        <div class="nav-dot" data-label="Действие" onclick="scrollToSection(6)"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="section-0">
+        <div class="hero-badge">Бесплатный гайд</div>
+        <h1>Как сказать «нет» без чувства вины за 7 дней</h1>
+        <p class="hero-subtitle">Без конфликтов, оправданий и самокопания</p>
+        
+        <div class="hero-visual">
+            <div class="circle-outer"></div>
+            <div class="circle-inner"></div>
+        </div>
+
+        <p style="color: var(--text-secondary); margin-top: 24px; font-size: 16px;">
+            Пошаговый гайд + рабочие листы + скрипты фраз
+        </p>
+
+        <div class="scroll-hint" onclick="scrollToSection(1)">
+            ↓ Листайте вниз
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro" id="section-1">
+        <div class="container">
+            <h2 class="section-title">Знакомо ли вам это состояние?</h2>
+            
+            <div class="quote-block">
+                Меня опять попросили поработать за двоих, и я согласилась. Внутри всё кипит, а языком сказать не могу.
+            </div>
+
+            <div class="quote-block">
+                Я как выжатый лимон. Встаю утром и уже устала. Работа, дом, дети — я в этом растворяюсь.
+            </div>
+
+            <p class="highlight">Если вы узнали себя в этих фразах — этот гайд для вас.</p>
+
+            <p>Я знаю, как страшно отказать. Кажется, что если вы скажете «нет», вас перестанут любить, сочтут эгоисткой или испортите отношения навсегда.</p>
+
+            <p><strong>Но правда в том, что ваше «да» через силу разрушает вас изнутри.</strong></p>
+
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 24px; margin: 32px 0 20px;">Что вы получите после прочтения:</h3>
+            <ul class="benefits-list">
+                <li>Поймете, где именно ваши границы «протекают»</li>
+                <li>Научитесь отказывать так, чтобы это уважали</li>
+                <li>Снизите уровень тревоги и вернете энергию себе</li>
+            </ul>
+
+            <p style="background: var(--bg-color); padding: 20px; border-radius: 12px; margin-top: 24px;">
+                <strong>Этот материал подойдет вам, если:</strong> вы офисный сотрудник, предприниматель или мама в декрете, которая устала быть «удобной» для всех вокруг.
+            </p>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story" id="section-2">
+        <div class="container">
+            <h2 class="section-title">Как одна фраза изменила всё</h2>
+
+            <div class="story-grid">
+                <div class="story-card problem">
+                    <div class="story-label">Проблема</div>
+                    <h3>Клиентка Анна, 34 года</h3>
+                    <p>Руководитель отдела. Брала работу на выходные, потому что «не могла подвести команду». Итог: панические атаки по воскресеньям и желание уволиться.</p>
+                </div>
+
+                <div class="story-card attempts">
+                    <div class="story-label">Попытки</div>
+                    <h3>Что пробовала</h3>
+                    <p>Пыталась терпеть. Пыталась делать всё быстрее. Пыталась жаловаться подругам. Становилось только хуже.</p>
+                </div>
+
+                <div class="story-card insight">
+                    <div class="story-label">Инсайт</div>
+                    <h3>Осознание</h3>
+                    <p>Анна боялась не конфликта, а ощущения, что она «плохая». Она путала профессионализм с самопожертвованием.</p>
+                </div>
+
+                <div class="story-card result">
+                    <div class="story-label">Результат</div>
+                    <h3>Что изменилось</h3>
+                    <p>Анна отказала в дополнительной задаче, предложив альтернативу. Мир не рухнул. Коллеги приняли ответ. У Анны появилось 5 часов на себя в выходные.</p>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <p>Границы — это не стена. Это дверь, которой управляете вы. 🛡️</p>
+            </div>
+
+            <p style="text-align: center; font-style: italic; color: var(--text-secondary);">
+                Далее я дам вам 5 шагов, которые помогли Анне и помогут вам.
+            </p>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps" id="section-3">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 60px;">5 шагов к свободе говорить «нет»</h2>
+
+            <!-- Step 1 -->
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Поймайте сигнал тела</h3>
+                <div class="step-content">
+                    <p>Прежде чем сказать «да», остановитесь на 3 секунды. <strong>Ваше тело знает ответ раньше мозга.</strong></p>
+                    
+                    <ul style="list-style: none; margin: 20px 0;">
+                        <li style="padding: 8px 0;">🚦 Сжатые челюсти?</li>
+                        <li style="padding: 8px 0;">🚦 Ком в животе?</li>
+                        <li style="padding: 8px 0;">🚦 Внутреннее напряжение?</li>
+                    </ul>
+
+                    <p>Если есть хоть один признак — это сигнал «СТОП». Это не ваша просьба, это нарушение вашей территории.</p>
+                </div>
+
+                <div class="action-box">
+                    <strong>Действие</strong>
+                    В ближайшие 24 часа отследите 3 момента, когда вам хочется отказаться, но вы молчите. Запишите ощущения в теле.
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Возьмите паузу</h3>
+                <div class="step-content">
+                    <p>Самая большая ошибка — отвечать мгновенно. Когда вас о чем-то просят, давление момента заставляет соглашаться автоматически.</p>
+
+                    <p><strong>Ваша новая мантра:</strong> «Мне нужно проверить свой график».</p>
+
+                    <p>Это не ложь. Это время подумать: <strong>хочу ли я это делать? Есть ли у меня ресурс?</strong></p>
+                </div>
+
+                <div class="example-box">
+                    Спасибо, что спросили. Мне нужно свериться с планами, я отвечу через час.
+                </div>
+
+                <div class="action-box">
+                    <strong>Действие</strong>
+                    Используйте эту фразу минимум 3 раза на этой неделе. Почувствуйте облегчение от того, что не нужно отвечать сразу.
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Используйте формулу «Мягкий отказ»</h3>
+                <div class="step-content">
+                    <p>Отказ не должен быть грубым. Он должен быть твердым.</p>
+
+                    <p><strong>Идеальная формула:</strong> Благодарность + Отказ + Альтернатива (по желанию).</p>
+                </div>
+
+                <div class="example-box">
+                    <strong>Для работы:</strong><br>
+                    Спасибо за доверие. Я не смогу взять эту задачу сейчас, так как загружена текущим проектом. Могу посмотреть её во вторник или передать коллеге.
+                </div>
+
+                <div class="example-box">
+                    <strong>Для друзей:</strong><br>
+                    Я ценю приглашение. В эти выходные я планирую отдыхать и не смогу прийти. Давайте созвонимся на следующей неделе?
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Не оправдывайтесь</h3>
+                <div class="step-content">
+                    <p><strong>Оправдания приглашают к дискуссии.</strong></p>
+
+                    <p>Когда вы говорите: «Я не могу, потому что у меня заболела кошка...», собеседник слышит: «Если бы кошка не заболела, ты бы смогла».</p>
+
+                    <p><strong>Ваше «нет» не требует обоснования.</strong> Вы имеете право не хотеть. Точка.</p>
+                </div>
+
+                <div class="action-box">
+                    <strong>Действие</strong>
+                    Выберите один скрипт выше и проговорите его вслух 5 раз. Почувствуйте, как звучит ваш голос без извинений.
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="step">
+                <div class="step-number">5</div>
+                <h3>Проживите вину и отпустите</h3>
+                <div class="step-content">
+                    <p>После отказа вы почувствуете укол вины. <strong>Это нормально.</strong></p>
+
+                    <p>Это не значит, что вы сделали что-то плохое. Это значит, что вы ломаете старую привычку быть «удобной».</p>
+
+                    <p>Вина — это просто эмоция. Она придет и уйдет, если вы не будете её подкармливать мыслями «я плохая».</p>
+                </div>
+
+                <div class="breathing-exercise">
+                    <h4 style="margin-bottom: 16px; font-family: 'Cormorant Garamond', serif; font-size: 24px;">Техника «Стоп-вина»</h4>
+                    <ol style="text-align: left; max-width: 400px; margin: 0 auto 24px; color: var(--text-secondary);">
+                        <li style="margin-bottom: 12px;">Признайте: «Я чувствую вину»</li>
+                        <li style="margin-bottom: 12px;">Скажите себе: «Я имею право беречь свой ресурс»</li>
+                        <li>Переключите внимание на дело, которое приносит вам радость</li>
+                    </ol>
+                    <div class="breathing-circle" id="breathCircle" onclick="toggleBreathing()">
+                        Нажмите<br>для дыхания
+                    </div>
+                    <p style="font-size: 14px; color: var(--text-secondary);">8-секундное дыхание для снятия напряжения</p>
+                </div>
+
+                <div class="action-box">
+                    <strong>Действие</strong>
+                    После следующего отказа запишите: «Я выбрала себя. Это безопасно».
+                </div>
+
+                <div style="background: #FFF3E0; padding: 20px; border-radius: 12px; margin-top: 24px; border-left: 4px solid #FF9800;">
+                    <strong>💡 Важно:</strong> Если после отказа человек обижается и давит — это маркер токсичных отношений. Здоровые люди уважают границы.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section class="practice" id="section-4">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;">📝 Рабочий лист «Дневник границ»</h2>
+
+            <p style="text-align: center; margin-bottom: 40px; color: var(--text-secondary);">
+                Чтобы навык закрепился, нужна практика. Используйте этот шаблон в течение 7 дней.
+            </p>
+
+            <div style="background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px var(--shadow); margin-bottom: 40px;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: var(--sage); color: var(--white);">
+                            <th style="padding: 16px; text-align: left; font-weight: 600;">Ситуация</th>
+                            <th style="padding: 16px; text-align: left; font-weight: 600;">Реакция</th>
+                            <th style="padding: 16px; text-align: left; font-weight: 600;">Ощущения</th>
+                            <th style="padding: 16px; text-align: left; font-weight: 600;">Что улучшить</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--border);">
+                            <td style="padding: 16px; color: var(--text-secondary);">Пример: Начальник</td>
+                            <td style="padding: 16px; color: var(--text-secondary);">Взяла паузу</td>
+                            <td style="padding: 16px; color: var(--text-secondary);">Тревога, но прошла</td>
+                            <td style="padding: 16px; color: var(--text-secondary);">Ответила четко через час</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border); background: var(--bg-color);">
+                            <td style="padding: 16px; height: 60px;"></td>
+                            <td style="padding: 16px;"></td>
+                            <td style="padding: 16px;"></td>
+                            <td style="padding: 16px;"></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border);">
+                            <td style="padding: 16px; height: 60px;"></td>
+                            <td style="padding: 16px;"></td>
+                            <td style="padding: 16px;"></td>
+                            <td style="padding: 16px;"></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border); background: var(--bg-color);">
+                            <td style="padding: 16px; height: 60px;"></td>
+                            <td style="padding: 16px;"></td>
+                            <td style="padding: 16px;"></td>
+                            <td style="padding: 16px;"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="quiz-section">
+                <h3>🎯 Задание на неделю</h3>
+                <p style="font-size: 18px; max-width: 500px; margin: 0 auto;">
+                    Скажите осознанное «нет» минимум <strong>3 раза</strong>. Это может быть: лишняя встреча, звонок, который не хотите принимать, просьба друга.
+                </p>
+                <div class="quiz-buttons">
+                    <button class="quiz-btn" onclick="showQuizResult('ready')">Я готов(а)! 💪</button>
+                    <button class="quiz-btn" onclick="showQuizResult('scared')">Страшно, но попробую 😅</button>
+                </div>
+                <div class="quiz-result" id="quizResult">
+                    <strong style="font-size: 20px; color: var(--sage);">Отлично! 🎉</strong>
+                    <p style="margin-top: 12px;">Каждый отказ — это акт любви к себе. ❤️</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study Section -->
+    <section class="case-study" id="section-5">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;">Результат моих клиентов</h2>
+
+            <div style="text-align: center; margin-bottom: 40px;">
+                <p style="font-size: 20px; font-weight: 600; color: var(--text-primary);">Елена, 38 лет, предприниматель</p>
+                <p style="color: var(--text-secondary);">«Не умею отказывать клиентам, работаю 24/7, выгорела»</p>
+            </div>
+
+            <div class="case-grid">
+                <div class="case-card before">
+                    <div class="case-number">60+</div>
+                    <p style="font-weight: 600; margin-bottom: 8px;">часов в неделю</p>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Рабочее время</p>
+                    <hr style="margin: 16px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+                    <div class="case-number">9/10</div>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Уровень стресса</p>
+                </div>
+
+                <div class="case-card after">
+                    <div class="case-number">40</div>
+                    <p style="font-weight: 600; margin-bottom: 8px;">часов в неделю</p>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Рабочее время</p>
+                    <hr style="margin: 16px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+                    <div class="case-number">3/10</div>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Уровень стресса</p>
+                    <hr style="margin: 16px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+                    <div class="case-number" style="color: var(--accent);">+30%</div>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Рост дохода</p>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <p>Я боялась, что клиенты уйдут. Они не ушли. Они начали уважать мое время ещё больше.</p>
+                <div class="testimonial-author">— Елена</div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, var(--accent-light) 0%, var(--sage) 100%); padding: 32px; border-radius: 16px; margin-top: 48px; text-align: center;">
+                <p style="font-size: 20px; font-family: 'Cormorant Garamond', serif; font-style: italic;">
+                    Что было → Действия → Что стало
+                </p>
+                <p style="margin-top: 16px; font-size: 16px;"><strong>Внедрили скрипты отказа</strong> → <strong>Прописали границы</strong> → <strong>Доход вырос на 30%</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="section-6">
+        <div class="container">
+            <div class="cta-box">
+                <h2>3 главных вывода</h2>
+                
+                <ol class="cta-list">
+                    <li><strong>Отказ ≠ Конфликт.</strong> Это защита ваших ресурсов.</li>
+                    <li><strong>Пауза — ваше главное оружие.</strong> Не отвечайте мгновенно.</li>
+                    <li><strong>Вина пройдет.</strong> Это цена за вашу свободу.</li>
+                </ol>
+
+                <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; margin: 40px 0 20px;">Что дальше?</h3>
+                
+                <p style="color: var(--text-secondary); margin-bottom: 24px;">
+                    Вы научились говорить «нет». Но часто за неумением отказывать стоят <strong>глубинные убеждения</strong>: «Я должна заслужить любовь», «Я не имею права на отдых».
+                </p>
+
+                <p style="background: var(--bg-color); padding: 20px; border-radius: 12px; margin: 24px 0;">
+                    Если вы чувствуете, что самостоятельно сложно удержать границы, и вина возвращается — <strong>приглашаю вас на диагностику.</strong>
+                </p>
+
+                <h4 style="margin: 32px 0 16px; color: var(--text-primary);">🔗 Бесплатная 20-минутная встреча<br>«Где ваши границы протекают?»</h4>
+
+                <p style="color: var(--text-secondary); margin: 20px 0;">
+                    <strong>На ней мы:</strong>
+                </p>
+                <ul style="list-style: none; margin-bottom: 32px;">
+                    <li style="padding: 8px 0;">✓ Разберем 1-2 ваши сложные ситуации</li>
+                    <li style="padding: 8px 0;">✓ Найдем корень страха отказа</li>
+                    <li style="padding: 8px 0;">✓ Наметьте план выхода из выгорания</li>
+                </ul>
+
+                <a href="#запись" class="cta-button" onclick="showConfetti()">Записаться на диагностику</a>
+
+                <p class="urgency">⏳ Количество мест на диагностику ограничено</p>
+                <p style="font-size: 14px; color: var(--text-secondary); margin-top: 8px;">Запишитесь прямо сейчас, пока чувство мотивации свежо.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="author-photo">👤</div>
+            <h2>[Ваше Имя]</h2>
+            <p class="about-subtitle">Клинический психолог / Эксперт по границам</p>
+
+            <p style="max-width: 600px; margin: 0 auto; color: var(--text-secondary);">
+                Я помогаю людям возвращать себе право на жизнь без чувства вины. В моей практике более [Х] часов консультаций и [Х] счастливых клиентов.
+            </p>
+
+            <ul class="about-credentials">
+                <li>Высшее психологическое образование</li>
+                <li>Регулярная супервизия и личная терапия</li>
+                <li>Работаю только доказательными методами</li>
+            </ul>
+
+            <div class="social-links">
+                <a href="#" class="social-link" title="Instagram">📸</a>
+                <a href="#" class="social-link" title="Telegram">✈️</a>
+                <a href="#" class="social-link" title="Website">🌐</a>
+            </div>
+
+            <p style="margin-top: 32px; color: var(--text-secondary); font-size: 16px;">
+                Пишите, я на связи! 👋
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 Все права защищены | Психологическая помощь</p>
+        <p style="margin-top: 8px; font-size: 12px;">Этот материал не заменяет профессиональную психологическую помощь</p>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+            
+            updateNavDots();
+        });
+
+        // Intersection Observer for fade-in sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Navigation Dots
+        function scrollToSection(index) {
+            document.getElementById(`section-${index}`).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateNavDots() {
+            const sections = document.querySelectorAll('section');
+            const scrollPosition = window.scrollY + window.innerHeight / 2;
+
+            sections.forEach((section, index) => {
+                const dot = document.querySelectorAll('.nav-dot')[index];
+                if (dot) {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
+                        dot.classList.add('active');
+                    }
+                }
+            });
+        }
+
+        // Breathing Exercise
+        function toggleBreathing() {
+            const circle = document.getElementById('breathCircle');
+            circle.classList.toggle('active');
+            
+            if (circle.classList.contains('active')) {
+                circle.innerHTML = 'Вдох<br>↕️';
+                setTimeout(() => {
+                    if (circle.classList.contains('active')) {
+                        circle.innerHTML = 'Выдох<br>↓';
+                    }
+                }, 4000);
+            } else {
+                circle.innerHTML = 'Нажмите<br>для дыхания';
+            }
+        }
+
+        // Quiz Result
+        function showQuizResult(type) {
+            const result = document.getElementById('quizResult');
+            result.style.display = 'block';
+            
+            if (type === 'scared') {
+                result.innerHTML = '<strong style="font-size: 20px; color: var(--sage);">Это нормально! 🌱</strong><p style="margin-top: 12px;">Страх — признак роста. Начните с малого.</p>';
+            }
+            
+            result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Confetti Effect
+        function showConfetti() {
+            const colors = ['#C9A961', '#9CAF88', '#E8D5A3', '#2C4A3E'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        // Smooth scroll for all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add highlight effect to key phrases on scroll
+        const highlights = document.querySelectorAll('.highlight');
+        const highlightObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.backgroundSize = '100% 100%';
+                }
+            });
+        }, { threshold: 0.5 });
+
+        highlights.forEach(el => highlightObserver.observe(el));
+    </script>
+</body>
+</html>
